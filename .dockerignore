@@ -1,0 +1,10 @@
+.git
+tests
+scripts
+k8s
+*.md
+LICENSE
+__pycache__
+*.py[cod]
+.env
+.env.*
