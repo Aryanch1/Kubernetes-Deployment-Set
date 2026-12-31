@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: task-api
+  namespace: task-api
+  labels:
+    app.kubernetes.io/name: task-api
+    app.kubernetes.io/component: api
+spec:
+  # Assumes an NGINX ingress controller. Change the class (and host) to
+  # match your cluster, or delete this file and use port-forward instead.
+  ingressClassName: nginx
+  rules:
+    - host: task-api.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: task-api
+                port:
+                  name: http

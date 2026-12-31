@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: task-api-config
+  namespace: task-api
+  labels:
+    app.kubernetes.io/name: task-api
+    app.kubernetes.io/component: api
+data:
+  # Non-sensitive runtime configuration. The service reads these from the
+  # environment (see app/server.py config()).
+  APP_NAME: "task-api"
+  APP_ENV: "production"
+  LOG_LEVEL: "info"
+  PORT: "8080"
